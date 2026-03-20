@@ -91,6 +91,10 @@
 <header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#f7f9fb] dark:bg-slate-900 border-none shadow-sm">
     <div class="flex items-center gap-8">
         <span class="text-xl font-bold text-[#003461] dark:text-white font-manrope">Financial Sentinel</span>
+        <div class="hidden md:flex items-center gap-6 font-manrope text-sm font-medium">
+            <a class="text-[#003461] border-b-2 border-[#006a62] px-3 py-2" href="#">Dashboard</a>
+            <a class="text-slate-500 hover:bg-[#f2f4f6] transition-colors px-3 py-2 rounded-lg" href="categorias.html">Categories</a>
+        </div>
     </div>
     <div class="flex items-center gap-4">
         <button id="logout-btn-top" class="text-xs font-bold text-error hover:bg-error/10 px-3 py-1.5 rounded transition-colors hidden md:block">Cerrar Sesión</button>
@@ -109,6 +113,12 @@
             <span class="material-symbols-outlined">dashboard</span>
             Dashboard
         </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-[#eceef0] rounded-xl transition-all font-manrope text-sm font-semibold" href="categorias.html">
+            <span class="material-symbols-outlined">category</span> Categorías
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-[#eceef0] rounded-xl transition-all font-manrope text-sm font-semibold" href="transacciones.html">
+            <span class="material-symbols-outlined">receipt_long</span> Transacciones
+        </a>
     </div>
     <div class="mt-auto border-t border-outline-variant/10 pt-4 flex flex-col gap-1">
         <button id="logout-btn-side" class="flex w-full items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-[#eceef0] dark:hover:bg-slate-800 rounded-xl transition-all font-manrope text-sm font-semibold">
@@ -119,7 +129,7 @@
 </nav>
 
 <!-- Main Content Area -->
-<main class="md:ml-64 pt-20 p-8 min-h-screen">
+<main class="md:ml-64 pt-20 p-8 min-h-screen pb-16">
     
     <!-- API Error Banner (Hidden) -->
     <div id="api-error-banner" class="hidden mb-6 bg-error-container text-on-error-container p-4 rounded-xl flex items-center gap-3">
@@ -132,43 +142,111 @@
         <div>
             <!-- Workspace Name target -->
             <span id="workspace-name" class="text-xs font-bold text-on-surface-variant uppercase tracking-widest font-label truncate max-w-sm block">Cargando Workspace...</span>
-            <h1 class="text-4xl font-extrabold text-primary font-manrope tracking-tight mt-1">Dashboard</h1>
+            <h1 class="text-4xl font-extrabold text-primary font-manrope tracking-tight mt-1">Dashboard Central</h1>
         </div>
         <div class="flex items-center gap-3">
-            <button class="bg-surface-container-high text-primary px-4 py-2 rounded-xl text-sm font-semibold transition-all">Last 30 Days</button>
+            <a href="transacciones.html" class="bg-primary text-on-primary px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm hover:opacity-90 transition-all">
+                <span class="material-symbols-outlined text-sm">add</span> Registrar Movimiento
+            </a>
         </div>
     </header>
 
-    <!-- Content Sections (Mock Data + Target) -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+    <!-- Grid de Métricas Principales -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         
-        <!-- Workspace Vault Card -->
-        <section class="md:col-span-12 h-full">
-            <div class="bg-primary rounded-[2rem] p-8 text-white relative overflow-hidden h-full flex flex-col justify-between shadow-2xl shadow-primary/30">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
-                <div class="absolute top-0 left-0 w-full h-[3px] bg-secondary-fixed"></div>
-                
-                <div>
-                    <div class="flex justify-between items-start mb-8">
-                        <div>
-                            <p class="text-primary-fixed-dim/70 text-sm font-medium uppercase tracking-wider mb-1">Total Available Balance</p>
-                            <!-- This could be hydrated by another API, stubbed for now -->
-                            <h2 class="text-4xl font-bold font-manrope">$ 0.00</h2>
-                        </div>
-                        <span class="material-symbols-outlined text-secondary-fixed text-3xl">account_balance_wallet</span>
-                    </div>
-
-                    <div id="workspaces-list" class="space-y-4">
-                        <p class="text-xs opacity-70 mb-2 uppercase">Your Workspaces</p>
-                        <!-- Workspace items will be injected here -->
+        <!-- Tarjeta Balance General -->
+        <div class="bg-primary rounded-[2rem] p-8 text-white relative overflow-hidden shadow-xl shadow-primary/20">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+            <div class="absolute top-0 left-0 w-full h-1 bg-secondary-fixed"></div>
+            
+            <div class="relative z-10 flex flex-col h-full justify-between">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <p class="text-primary-fixed-dim/70 text-xs font-bold uppercase tracking-widest mb-1">Balance Disponible</p>
+                        <h2 id="total-balance" class="text-4xl font-extrabold font-manrope truncate">$0.00</h2>
                     </div>
                 </div>
+                <div class="flex items-center gap-2 text-xs font-bold text-secondary-fixed">
+                    <span class="material-symbols-outlined text-sm">account_balance_wallet</span>
+                    Recalculado en tiempo real
+                </div>
             </div>
-        </section>
+        </div>
 
+        <!-- Tarjeta Ingresos Totales -->
+        <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-between">
+            <div class="mb-6">
+                <div class="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined">trending_up</span>
+                </div>
+                <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Total Ingresos</p>
+                <h3 id="total-income" class="text-3xl font-extrabold text-on-surface font-manrope truncate">$0.00</h3>
+            </div>
+        </div>
+
+        <!-- Tarjeta Gastos Totales -->
+        <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-between">
+            <div class="mb-6">
+                <div class="w-10 h-10 rounded-xl bg-error/10 text-error flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                </div>
+                <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Total Gastos</p>
+                <h3 id="total-expense" class="text-3xl font-extrabold text-on-surface font-manrope truncate">$0.00</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Analíticas Graficas (Chart) & Lista de Transacciones -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Chart.js Graph Widget -->
+        <div class="lg:col-span-5 w-full bg-surface-container-lowest rounded-[2rem] p-8 border border-outline-variant/10 shadow-sm flex flex-col h-full">
+            <div class="mb-6">
+                <h3 class="text-lg font-bold text-primary font-manrope">Flujo Financiero</h3>
+                <p class="text-xs font-medium text-on-surface-variant">Comparativa global entre ingresos y egresos</p>
+            </div>
+            <div class="relative w-full h-64 mx-auto flex-1 flex items-center justify-center">
+                <canvas id="finance-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Transactions Table -->
+        <div class="lg:col-span-7 bg-surface-container-lowest rounded-[2rem] p-8 border border-outline-variant/10 shadow-sm overflow-hidden flex flex-col h-full">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h3 class="text-lg font-bold text-primary font-manrope">Últimos Movimientos</h3>
+                    <p class="text-xs font-medium text-on-surface-variant">Registros recientes de de tu cuenta</p>
+                </div>
+                <a href="transacciones.html" class="text-xs font-bold text-primary hover:underline flex items-center gap-1">
+                    Ver Todos <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+            
+            <div class="overflow-x-auto flex-1 h-64 overflow-y-auto pr-2 custom-scrollbar">
+                <table class="w-full text-left border-collapse">
+                    <tbody id="dashboard-transactions-list" class="divide-y divide-outline-variant/10">
+                        <!-- Transacciones Inyectadas por JS -->
+                    </tbody>
+                </table>
+                <!-- Empty State -->
+                <div id="dashboard-empty-state" class="hidden flex flex-col items-center justify-center h-full text-center">
+                    <span class="material-symbols-outlined text-4xl text-outline-variant font-extralight mb-2">inbox</span>
+                    <p class="text-sm font-bold text-on-surface">Sin Movimientos Aún</p>
+                    <p class="text-xs text-on-surface-variant font-medium mt-1">Registra tu primer movimiento para ver el historial resumido aquí.</p>
+                </div>
+            </div>
+        </div>
+        
     </div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="dashboard.js"></script>
+<style>
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #c2c6d1; border-radius: 4px; }
+</style>
 </body>
 </html>

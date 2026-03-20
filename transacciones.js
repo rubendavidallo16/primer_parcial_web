@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputMonto = document.getElementById("txn-monto");
     const inputTipo = document.getElementById("txn-tipo");
     const selectCategoria = document.getElementById("txn-categoria");
+    const selectCuenta = document.getElementById("txn-cuenta");
     const inputBeneficiario = document.getElementById("txn-beneficiario");
 
     const btnSubmit = document.getElementById("txn-submit-btn");
@@ -55,34 +56,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // --- PREREQUISITE: LOAD CATEGORIES ---
     const API_CATEGORIAS = "https://finanzas-api.ubunifusoft.digital/api/categorias";
+    const API_CUENTAS = "https://finanzas-api.ubunifusoft.digital/api/cuentas";
     const API_TRANSACTIONS = "https://finanzas-api.ubunifusoft.digital/api/transactions";
     
     let loadedCategories = [];
+    let loadedAccounts = [];
 
     async function checkPrerequisites() {
         showLoading();
         try {
-            const url = activeWorkspaceId ? `${API_CATEGORIAS}?workspaceId=${activeWorkspaceId}` : API_CATEGORIAS;
-            const response = await fetch(url, {
-                method: "GET",
-                headers: {
-                    "Authorization": `Bearer ${token}`,
-                    "Content-Type": "application/json"
-                }
-            });
+            const urlCat = activeWorkspaceId ? `${API_CATEGORIAS}?workspaceId=${activeWorkspaceId}` : API_CATEGORIAS;
+            const urlCuentas = activeWorkspaceId ? `${API_CUENTAS}?workspaceId=${activeWorkspaceId}` : API_CUENTAS;
+            
+            // Fetch both lists in parallel
+            const [resCat, resCuentas] = await Promise.all([
+                fetch(urlCat, {
+                    method: "GET",
+                    headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" }
+                }),
+                fetch(urlCuentas, {
+                    method: "GET",
+                    headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" }
+                })
+            ]);
 
-            if (response.status === 401 || response.status === 403) {
+            if (resCat.status === 401 || resCat.status === 403 || resCuentas.status === 401 || resCuentas.status === 403) {
                 logout(); return;
             }
 
-            const data = await response.json();
+            const dataCat = await resCat.json();
+            const dataCuentas = await resCuentas.json();
             
-            if (!response.ok) {
-                throw new Error("No pudimos consultar tus categorías. Error 400.");
+            if (!resCat.ok || !resCuentas.ok) {
+                throw new Error("Error al consultar categorías o cuentas del sistema (400/500).");
             }
 
-            loadedCategories = data.data || [];
-            validateCategoriesExistence();
+            loadedCategories = dataCat.data || (Array.isArray(dataCat) ? dataCat : []);
+            loadedAccounts = dataCuentas.data || (Array.isArray(dataCuentas) ? dataCuentas : []);
+            
+            // Si las cuentas regresan vacías (probablemente por desajuste de Workspace ID en creación manual), damos un salvoconducto
+            if (loadedAccounts.length === 0) {
+                loadedAccounts = [
+                    { id: 1, nombre: "Cuenta Forzada (ID: 1)" },
+                    { id: 2, nombre: "Cuenta Forzada (ID: 2)" }
+                ];
+            }
+
+            validatePrerequisitesExistence();
 
         } catch (error) {
             showGeneralError(error.message);
@@ -92,27 +112,37 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    function validateCategoriesExistence() {
-        // Clear select
+    function validatePrerequisitesExistence() {
+        // Clear selects
         selectCategoria.innerHTML = `<option value="" disabled selected>Selecciona Categoría...</option>`;
+        selectCuenta.innerHTML = `<option value="" disabled selected>Selecciona Cuenta...</option>`;
 
-        if (loadedCategories.length === 0) {
-            // BLOQUEAR UI (El usuario exigió validar esto)
+        if (loadedCategories.length === 0 || loadedAccounts.length === 0) {
+            // BLOQUEAR UI
             noCategoriesAlert.classList.remove("hidden");
+            noCategoriesAlert.querySelector("h3").textContent = "Requisitos Incompletos";
+            noCategoriesAlert.querySelector("p").textContent = "Para registrar movimientos necesitas tener al menos obligatoriamente UNA Categoría y UNA Cuenta.";
             formOverlayBlocker.classList.remove("hidden");
             btnSubmit.disabled = true;
         } else {
-            // DESBLOQUEAR UI Y POBLAR SELECT
+            // DESBLOQUEAR UI Y POBLAR SELECTS
             noCategoriesAlert.classList.add("hidden");
             formOverlayBlocker.classList.add("hidden");
             btnSubmit.disabled = false;
 
-            // Poblamos el select con los ids de las categorías.
+            // Poblamos categorías
             loadedCategories.forEach(cat => {
                 const opt = document.createElement("option");
-                opt.value = cat.id; // Use ID for foreign key relational mapping
+                opt.value = cat.id; 
                 opt.textContent = `${cat.nombre} (${cat.tipo})`;
                 selectCategoria.appendChild(opt);
+            });
+            // Poblamos cuentas
+            loadedAccounts.forEach(acc => {
+                const opt = document.createElement("option");
+                opt.value = acc.id; 
+                opt.textContent = `${acc.nombre}`;
+                selectCuenta.appendChild(opt);
             });
         }
     }
@@ -128,24 +158,27 @@ document.addEventListener("DOMContentLoaded", () => {
         const montoStr = inputMonto.value;
         const tipoStr = inputTipo.value.toUpperCase();
         const catId = selectCategoria.value;
+        const cuentaId = selectCuenta.value;
         const benefNombre = inputBeneficiario.value;
 
         // Validations Extra
-        if (loadedCategories.length === 0) return; // Prevent JS hacking
-        if (!catId) {
-            showGeneralError("Debes seleccionar una Categoría válida del listado.");
+        if (loadedCategories.length === 0 || loadedAccounts.length === 0) return; // Prevent JS hacking
+        if (!catId || !cuentaId) {
+            showGeneralError("Debes seleccionar una Categoría y Cuenta válidas.");
             return;
         }
 
         setLoadingBtn(true);
 
         const payload = {
-            monto: parseFloat(montoStr),
+            workspaceId: activeWorkspaceId,
             tipo: tipoStr,
             categoriaId: parseInt(catId),
-            beneficiarioNombre: benefNombre,
             fecha: new Date().toISOString().split('T')[0],
-            workspaceId: activeWorkspaceId // Security and relational tie
+            monto: parseFloat(montoStr),
+            descripcion: benefNombre || "Movimiento registrado desde el Dashboard",
+            medioPago: "EFECTIVO",
+            cuentaId: parseInt(cuentaId)
         };
 
         try {

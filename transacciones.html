@@ -222,6 +222,16 @@
                         </div>
 
                         <div class="space-y-2">
+                            <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Cuenta Origen/Destino</label>
+                            <div class="relative">
+                                <select id="txn-cuenta" required class="w-full bg-surface-container-lowest border border-outline-variant/15 rounded-xl px-4 py-3 text-sm font-bold focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none appearance-none transition-all">
+                                    <option value="" disabled selected>Cargando cuentas...</option>
+                                </select>
+                                <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
                             <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Beneficiario / Emisor</label>
                             <input id="txn-beneficiario" required class="w-full bg-surface-container-lowest border border-outline-variant/15 rounded-xl px-4 py-3 text-sm font-bold focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all placeholder:text-outline/50" placeholder="Ej. Uber, Netflix, Mi Empleador" type="text"/>
                         </div>

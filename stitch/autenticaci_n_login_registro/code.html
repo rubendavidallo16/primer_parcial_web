@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Sentinel | Secure Authentication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#f7f9fb",
+                        "on-tertiary-container": "#49ccc0",
+                        "tertiary-container": "#00534d",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#003a36",
+                        "outline-variant": "#c2c6d1",
+                        "on-secondary-fixed": "#00201d",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary": "#003461",
+                        "surface-tint": "#27609d",
+                        "primary-container": "#004b87",
+                        "secondary-container": "#57fae9",
+                        "on-secondary-container": "#007168",
+                        "tertiary-fixed-dim": "#5adace",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "outline": "#727781",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-container": "#8abcff",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "on-background": "#191c1e",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed-variant": "#005049",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#d3e4ff",
+                        "on-surface-variant": "#424750",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-primary-fixed": "#001c38",
+                        "surface": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#2addcd",
+                        "secondary-fixed": "#57fae9",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed": "#79f7ea",
+                        "inverse-primary": "#a3c9ff",
+                        "surface-container": "#eceef0",
+                        "inverse-surface": "#2d3133",
+                        "secondary": "#006a62"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ambient-shadow {
+            box-shadow: 0 8px 32px 0 rgba(25, 28, 30, 0.04);
+        }
+        .ghost-border {
+            outline: 1px solid rgba(194, 198, 209, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background min-h-screen flex items-center justify-center p-4">
+<!-- Auth Container: Split Screen Approach -->
+<main class="w-full max-w-6xl flex flex-col md:flex-row bg-surface-container-lowest rounded-xl overflow-hidden ambient-shadow min-h-[700px]">
+<!-- Left Side: Visual/Branding (The Architectural Sanctuary) -->
+<section class="hidden md:flex md:w-1/2 bg-primary relative overflow-hidden items-center justify-center p-12">
+<!-- Background Image with data-alt -->
+<div class="absolute inset-0 opacity-40">
+<img alt="Abstract modern architecture with clean lines" class="w-full h-full object-cover" data-alt="Monochromatic abstract architectural lines and steel structures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhA_HSUesEx773xLIYie4eD71wVAuGs_vI0reXBwWNT5T7ZDOwSU43fpOB5aLw7DqoCJgZtagrC5RzbtZx6vjWZmQb0zbAl8a8n2S1jSEN7JDjlD8RPeN2e-_1gjtqDbHPnDHCgX_v3C6Si0aAZ7fKSEoI-VYseUGaDjzDFv2F1i3LaF8WqvOOCn4KqjqDcIdcsOW-_mgPfUuOnOHev9HbmevAmznDyg2FdxCWgTlVDkeSTLRMJoEvumFeg6AC05awUGeYE30Qkn7Y"/>
+</div>
+<!-- Vault Card Accent -->
+<div class="relative z-10 w-full max-w-md">
+<div class="bg-primary/20 backdrop-blur-xl p-8 rounded-xl border border-white/10 ghost-border">
+<div class="h-1 w-16 bg-secondary-fixed mb-6 rounded-full"></div>
+<h1 class="font-headline text-4xl font-extrabold text-on-primary tracking-tight leading-tight mb-4">
+                        Architectural <br/>Sanctuary.
+                    </h1>
+<p class="text-on-primary-container font-body text-lg max-w-xs opacity-90">
+                        Experience financial management that feels as secure as a vault and as airy as a gallery.
+                    </p>
+</div>
+<!-- Brand Anchor from JSON style -->
+<div class="absolute bottom-[-140px] left-0">
+<span class="text-[120px] font-black text-white/5 select-none pointer-events-none">SENTINEL</span>
+</div>
+</div>
+</section>
+<!-- Right Side: Form Logic -->
+<section class="w-full md:w-1/2 flex flex-col justify-center p-8 md:p-16 bg-surface-container-lowest">
+<div class="max-w-md mx-auto w-full">
+<!-- Header -->
+<header class="mb-10">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="shield">shield</span>
+<span class="font-headline font-black text-xl text-primary tracking-tight uppercase">Sentinel Finance</span>
+</div>
+<h2 class="font-headline text-3xl font-bold text-on-surface mb-2">Welcome back</h2>
+<p class="text-on-surface-variant text-sm font-medium">Please enter your credentials to access your secure sanctuary.</p>
+</header>
+<!-- Toggle Navigation (Login / Sign Up) -->
+<nav class="flex gap-8 mb-10 border-b border-surface-container-high">
+<button class="pb-4 text-sm font-bold border-b-2 border-secondary text-primary transition-all">
+                        Login
+                    </button>
+<button class="pb-4 text-sm font-semibold text-on-surface-variant hover:text-primary transition-all">
+                        Sign Up
+                    </button>
+</nav>
+<!-- Form Section -->
+<form class="space-y-6">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant ml-1" for="email">
+                            Email Address
+                        </label>
+<div class="relative">
+<input class="w-full px-5 py-4 rounded-lg bg-surface-container-low border-none ghost-border focus:ring-2 focus:ring-secondary/20 focus:border-secondary text-on-surface font-body transition-all placeholder:text-outline" id="email" placeholder="name@company.com" type="email"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-outline">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</div>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant" for="password">
+                                Password
+                            </label>
+<a class="text-xs font-semibold text-secondary hover:text-primary-container transition-colors" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<input class="w-full px-5 py-4 rounded-lg bg-surface-container-low border-none ghost-border focus:ring-2 focus:ring-secondary/20 focus:border-secondary text-on-surface font-body transition-all placeholder:text-outline" id="password" placeholder="••••••••" type="password"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-outline">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</div>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-3 px-1">
+<input class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary/20 transition-all" id="remember" type="checkbox"/>
+<label class="text-sm font-medium text-on-surface-variant select-none" for="remember">Keep me signed in for 30 days</label>
+</div>
+<!-- CTA Primary Button -->
+<button class="w-full py-5 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary font-headline font-bold text-lg hover:opacity-90 active:scale-[0.98] transition-all ambient-shadow flex items-center justify-center gap-2" type="submit">
+<span>Sign In</span>
+<span class="material-symbols-outlined text-xl" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Social/Third Party Auth -->
+<div class="mt-10">
+<div class="relative flex items-center py-4">
+<div class="flex-grow border-t border-surface-container-high"></div>
+<span class="flex-shrink mx-4 text-xs font-bold uppercase tracking-widest text-outline">Or continue with</span>
+<div class="flex-grow border-t border-surface-container-high"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6">
+<button class="flex items-center justify-center gap-3 py-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors font-semibold text-primary border border-transparent hover:border-outline-variant/20">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="text-sm">Bank ID</span>
+</button>
+<button class="flex items-center justify-center gap-3 py-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors font-semibold text-primary border border-transparent hover:border-outline-variant/20">
+<span class="material-symbols-outlined" data-icon="passkey">passkey</span>
+<span class="text-sm">Passkey</span>
+</button>
+</div>
+</div>
+<!-- Footer Links -->
+<footer class="mt-12 text-center">
+<p class="text-sm text-on-surface-variant font-medium">
+                        New to Financial Sentinel? 
+                        <a class="text-secondary font-bold hover:underline underline-offset-4 ml-1" href="#">Create an account</a>
+</p>
+</footer>
+</div>
+</section>
+</main>
+</body></html>

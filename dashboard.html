@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Financial Sentinel - Workspace Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#f7f9fb",
+              "on-tertiary-container": "#49ccc0",
+              "tertiary-container": "#00534d",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "on-primary": "#ffffff",
+              "tertiary": "#003a36",
+              "outline-variant": "#c2c6d1",
+              "on-secondary-fixed": "#00201d",
+              "on-secondary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#e0e3e5",
+              "primary": "#003461",
+              "surface-tint": "#27609d",
+              "primary-container": "#004b87",
+              "surface-container-low": "#f2f4f6",
+              "secondary-container": "#57fae9",
+              "on-secondary-container": "#007168",
+              "tertiary-fixed-dim": "#5adace",
+              "on-tertiary-fixed-variant": "#00504a",
+              "on-tertiary": "#ffffff",
+              "surface-bright": "#f7f9fb",
+              "outline": "#727781",
+              "surface-container-high": "#e6e8ea",
+              "on-tertiary-fixed": "#00201d",
+              "surface-variant": "#e0e3e5",
+              "on-primary-container": "#8abcff",
+              "primary-fixed-dim": "#a3c9ff",
+              "on-background": "#191c1e",
+              "surface-dim": "#d8dadc",
+              "on-secondary-fixed-variant": "#005049",
+              "on-surface": "#191c1e",
+              "primary-fixed": "#d3e4ff",
+              "on-surface-variant": "#424750",
+              "on-primary-fixed-variant": "#004882",
+              "on-primary-fixed": "#001c38",
+              "surface": "#f7f9fb",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#2addcd",
+              "secondary-fixed": "#57fae9",
+              "inverse-on-surface": "#eff1f3",
+              "tertiary-fixed": "#79f7ea",
+              "inverse-primary": "#a3c9ff",
+              "surface-container": "#eceef0",
+              "inverse-surface": "#2d3133",
+              "secondary": "#006a62"
+            },
+            fontFamily: {
+              "headline": ["Manrope", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased overflow-x-hidden">
+
+<!-- Global Loading Overlay -->
+<div id="loading-overlay" class="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center transition-opacity duration-300">
+    <span class="material-symbols-outlined text-primary text-6xl animate-spin">sync</span>
+    <p class="mt-4 text-sm font-semibold text-on-surface-variant">Verificando sesión...</p>
+</div>
+
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#f7f9fb] dark:bg-slate-900 border-none shadow-sm">
+    <div class="flex items-center gap-8">
+        <span class="text-xl font-bold text-[#003461] dark:text-white font-manrope">Financial Sentinel</span>
+    </div>
+    <div class="flex items-center gap-4">
+        <button id="logout-btn-top" class="text-xs font-bold text-error hover:bg-error/10 px-3 py-1.5 rounded transition-colors hidden md:block">Cerrar Sesión</button>
+        <img alt="User profile avatar" class="w-8 h-8 rounded-full border border-outline-variant/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI_ko1Hdlw2b97onOtRqrKOQNZ2FsvDqbAcEfLHP7IUqsl3Q9aDAESEdfcy8W50V-Ayn1ZvAj6CmsSjTPGH4DaICYa9P3KBsOPjFJggE6dgnb8R7ONlK54difAssOJYuwi2Ed9zKBAUP5hLEFbBBi2wyTZ4OfIhM2KVFYexi9tJuY1qcXUrz6DWo7Tvx481gtTD2COi-_dPRy45Im4pzJzWnEh8Npt4M9VFt5N8vy2_cHQIs_23kcLtjWRBGaNqrX0uaaAQxeYkI7Y"/>
+    </div>
+</header>
+
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col p-4 gap-2 bg-[#f2f4f6] dark:bg-slate-950 w-64 pt-20 hidden md:flex">
+    <div class="px-4 mb-8">
+        <h2 class="text-lg font-black text-[#003461] dark:text-white font-manrope uppercase tracking-wider">Sentinel Finance</h2>
+        <p class="text-[10px] text-on-surface-variant font-semibold uppercase tracking-[0.2em]">Architectural Sanctuary</p>
+    </div>
+    <div class="flex flex-col gap-1 flex-1">
+        <a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] dark:bg-slate-900 text-[#006a62] dark:text-[#57fae9] rounded-xl shadow-sm font-manrope text-sm font-semibold" href="#">
+            <span class="material-symbols-outlined">dashboard</span>
+            Dashboard
+        </a>
+    </div>
+    <div class="mt-auto border-t border-outline-variant/10 pt-4 flex flex-col gap-1">
+        <button id="logout-btn-side" class="flex w-full items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-[#eceef0] dark:hover:bg-slate-800 rounded-xl transition-all font-manrope text-sm font-semibold">
+            <span class="material-symbols-outlined">logout</span>
+            Sign Out
+        </button>
+    </div>
+</nav>
+
+<!-- Main Content Area -->
+<main class="md:ml-64 pt-20 p-8 min-h-screen">
+    
+    <!-- API Error Banner (Hidden) -->
+    <div id="api-error-banner" class="hidden mb-6 bg-error-container text-on-error-container p-4 rounded-xl flex items-center gap-3">
+        <span class="material-symbols-outlined text-error">error</span>
+        <p id="api-error-text" class="text-sm font-bold"></p>
+    </div>
+
+    <!-- Dashboard Header -->
+    <header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+            <!-- Workspace Name target -->
+            <span id="workspace-name" class="text-xs font-bold text-on-surface-variant uppercase tracking-widest font-label truncate max-w-sm block">Cargando Workspace...</span>
+            <h1 class="text-4xl font-extrabold text-primary font-manrope tracking-tight mt-1">Dashboard</h1>
+        </div>
+        <div class="flex items-center gap-3">
+            <button class="bg-surface-container-high text-primary px-4 py-2 rounded-xl text-sm font-semibold transition-all">Last 30 Days</button>
+        </div>
+    </header>
+
+    <!-- Content Sections (Mock Data + Target) -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        
+        <!-- Workspace Vault Card -->
+        <section class="md:col-span-12 h-full">
+            <div class="bg-primary rounded-[2rem] p-8 text-white relative overflow-hidden h-full flex flex-col justify-between shadow-2xl shadow-primary/30">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+                <div class="absolute top-0 left-0 w-full h-[3px] bg-secondary-fixed"></div>
+                
+                <div>
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <p class="text-primary-fixed-dim/70 text-sm font-medium uppercase tracking-wider mb-1">Total Available Balance</p>
+                            <!-- This could be hydrated by another API, stubbed for now -->
+                            <h2 class="text-4xl font-bold font-manrope">$ 0.00</h2>
+                        </div>
+                        <span class="material-symbols-outlined text-secondary-fixed text-3xl">account_balance_wallet</span>
+                    </div>
+
+                    <div id="workspaces-list" class="space-y-4">
+                        <p class="text-xs opacity-70 mb-2 uppercase">Your Workspaces</p>
+                        <!-- Workspace items will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

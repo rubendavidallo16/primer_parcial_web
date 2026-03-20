@@ -1,0 +1,35 @@
+/* Material symbols default configuration */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Custom visual styles derived from the design */
+.ambient-shadow {
+    box-shadow: 0 8px 32px 0 rgba(25, 28, 30, 0.04);
+}
+
+.ghost-border {
+    outline: 1px solid rgba(194, 198, 209, 0.15);
+}
+
+/* Custom form and interaction utilities */
+.bg-surface-container-low {
+    background-color: #f1f3f4; /* Approx surface container low from MD3 */
+}
+
+/* Button Loading State Styles */
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Helper to show/hide smoothly */
+.hidden {
+    display: none !important;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg) translateX(3rem);
+    }
+}

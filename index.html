@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Financial Sentinel | Secure Authentication</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#f7f9fb",
+                        "on-tertiary-container": "#49ccc0",
+                        "tertiary-container": "#00534d",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#003a36",
+                        "outline-variant": "#c2c6d1",
+                        "on-secondary-fixed": "#00201d",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary": "#003461",
+                        "surface-tint": "#27609d",
+                        "primary-container": "#004b87",
+                        "secondary-container": "#57fae9",
+                        "on-secondary-container": "#007168",
+                        "tertiary-fixed-dim": "#5adace",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "outline": "#727781",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-container": "#8abcff",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "on-background": "#191c1e",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed-variant": "#005049",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#d3e4ff",
+                        "on-surface-variant": "#424750",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-primary-fixed": "#001c38",
+                        "surface": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#2addcd",
+                        "secondary-fixed": "#57fae9",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed": "#79f7ea",
+                        "inverse-primary": "#a3c9ff",
+                        "surface-container": "#eceef0",
+                        "inverse-surface": "#2d3133",
+                        "secondary": "#006a62"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background font-body text-on-background min-h-screen flex items-center justify-center p-4">
+    <!-- Auth Container: Split Screen Approach -->
+    <main class="w-full max-w-6xl flex flex-col md:flex-row bg-surface-container-lowest rounded-xl overflow-hidden ambient-shadow min-h-[700px]">
+        <!-- Left Side: Visual/Branding -->
+        <section class="hidden md:flex md:w-1/2 bg-primary relative overflow-hidden items-center justify-center p-12">
+            <!-- Background Image -->
+            <div class="absolute inset-0 opacity-40">
+                <img alt="Abstract modern architecture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhA_HSUesEx773xLIYie4eD71wVAuGs_vI0reXBwWNT5T7ZDOwSU43fpOB5aLw7DqoCJgZtagrC5RzbtZx6vjWZmQb0zbAl8a8n2S1jSEN7JDjlD8RPeN2e-_1gjtqDbHPnDHCgX_v3C6Si0aAZ7fKSEoI-VYseUGaDjzDFv2F1i3LaF8WqvOOCn4KqjqDcIdcsOW-_mgPfUuOnOHev9HbmevAmznDyg2FdxCWgTlVDkeSTLRMJoEvumFeg6AC05awUGeYE30Qkn7Y"/>
+            </div>
+            <!-- Vault Card Accent -->
+            <div class="relative z-10 w-full max-w-md">
+                <div class="bg-primary/20 backdrop-blur-xl p-8 rounded-xl border border-white/10 ghost-border">
+                    <div class="h-1 w-16 bg-secondary-fixed mb-6 rounded-full"></div>
+                    <h1 class="font-headline text-4xl font-extrabold text-on-primary tracking-tight leading-tight mb-4">
+                        Financial <br/>Sanctuary.
+                    </h1>
+                    <p class="text-on-primary-container font-body text-lg max-w-xs opacity-90">
+                        Manage your personal finances with absolute security and ease.
+                    </p>
+                </div>
+                <!-- Brand Anchor -->
+                <div class="absolute bottom-[-140px] left-0">
+                    <span class="text-[120px] font-black text-white/5 select-none pointer-events-none">SENTINEL</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Side: Form Logic -->
+        <section class="w-full md:w-1/2 flex flex-col justify-center p-8 md:p-16 bg-surface-container-lowest relative overflow-y-auto max-h-screen">
+            <div class="max-w-md mx-auto w-full">
+                <!-- Header -->
+                <header class="mb-4">
+                    <div class="flex items-center gap-2 mb-8">
+                        <span class="material-symbols-outlined text-primary text-3xl">shield</span>
+                        <span class="font-headline font-black text-xl text-primary tracking-tight uppercase">Sentinel Finance</span>
+                    </div>
+                    <h2 id="form-title" class="font-headline text-3xl font-bold text-on-surface mb-2">Welcome back</h2>
+                    <p id="form-subtitle" class="text-on-surface-variant text-sm font-medium">Please enter your credentials to access your secure sanctuary.</p>
+                </header>
+
+                <!-- Toggle Navigation (Login / Sign Up) -->
+                <nav class="flex gap-8 mb-8 border-b border-surface-container-high">
+                    <button id="tab-login" class="pb-4 text-sm font-bold border-b-2 border-secondary text-primary transition-all">
+                        Login
+                    </button>
+                    <button id="tab-signup" class="pb-4 text-sm font-semibold border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-all">
+                        Sign Up
+                    </button>
+                </nav>
+
+                <!-- Global Message Container (Hidden by default) -->
+                <div id="msg-container" class="hidden mb-6 p-4 rounded-lg flex items-start gap-3 transition-all">
+                    <span id="msg-icon" class="material-symbols-outlined mt-0.5" style="font-size: 20px;">error</span>
+                    <div class="flex-1">
+                        <p id="msg-text" class="text-sm font-semibold"></p>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant ml-1" for="login-email">
+                            Email Address
+                        </label>
+                        <div class="relative">
+                            <input class="w-full px-5 py-4 rounded-lg bg-surface-container-low border-none ghost-border focus:ring-2 focus:ring-secondary/20 focus:border-secondary text-on-surface font-body transition-all placeholder:text-outline" id="login-email" name="email" placeholder="name@company.com" type="email" required />
+                            <div class="absolute right-4 top-1/2 -translate-y-1/2 text-outline">
+                                <span class="material-symbols-outlined">mail</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center px-1">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant" for="login-password">
+                                Password
+                            </label>
+                            <a class="text-xs font-semibold text-secondary hover:text-primary-container transition-colors" tabindex="-1" href="#">Forgot?</a>
+                        </div>
+                        <div class="relative">
+                            <input class="w-full px-5 py-4 rounded-lg bg-surface-container-low border-none ghost-border focus:ring-2 focus:ring-secondary/20 focus:border-secondary text-on-surface font-body transition-all placeholder:text-outline" id="login-password" name="password" placeholder="••••••••" type="password" required />
+                            <div class="absolute right-4 top-1/2 -translate-y-1/2 text-outline">
+                                <span class="material-symbols-outlined">lock</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="login-btn" class="w-full py-5 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary font-headline font-bold text-lg hover:opacity-90 active:scale-[0.98] transition-all ambient-shadow flex items-center justify-center gap-2 relative overflow-hidden" type="submit">
+                        <span id="login-btn-text">Sign In</span>
+                        <span id="login-btn-icon" class="material-symbols-outlined text-xl">arrow_forward</span>
+                        <span id="login-btn-spinner" class="hidden material-symbols-outlined text-xl animate-spin absolute right-1/2 translate-x-12">sync</span>
+                    </button>
+                    
+                    <!-- Social/Third Party Auth -->
+                    <div class="mt-8">
+                        <div class="relative flex items-center py-4">
+                            <div class="flex-grow border-t border-surface-container-high"></div>
+                            <span class="flex-shrink mx-4 text-xs font-bold uppercase tracking-widest text-outline">Or continue with</span>
+                            <div class="flex-grow border-t border-surface-container-high"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mt-6">
+                            <button type="button" class="flex items-center justify-center gap-3 py-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors font-semibold text-primary border border-transparent hover:border-outline-variant/20">
+                                <span class="material-symbols-outlined">account_balance</span>
+                                <span class="text-sm">Bank ID</span>
+                            </button>
+                            <button type="button" class="flex items-center justify-center gap-3 py-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors font-semibold text-primary border border-transparent hover:border-outline-variant/20">
+                                <span class="material-symbols-outlined">passkey</span>
+                                <span class="text-sm">Passkey</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Register Form (Hidden initially) -->
+                <form id="register-form" class="space-y-6 hidden">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant ml-1" for="register-name">
+                            Full Name
+                        </label>
+                        <div class="relative">
+                            <input class="w-full px-5 py-4 rounded-lg bg-surface-container-low border-none ghost-border focus:ring-2 focus:ring-secondary/20 focus:border-secondary text-on-surface font-body transition-all placeholder:text-outline" id="register-name" name="nombre" placeholder="John Doe" type="text" required />
+                            <div class="absolute right-4 top-1/2 -translate-y-1/2 text-outline">
+                                <span class="material-symbols-outlined">person</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant ml-1" for="register-email">
+                            Email Address
+                        </label>
+                        <div class="relative">
+                            <input class="w-full px-5 py-4 rounded-lg bg-surface-container-low border-none ghost-border focus:ring-2 focus:ring-secondary/20 focus:border-secondary text-on-surface font-body transition-all placeholder:text-outline" id="register-email" name="email" placeholder="name@company.com" type="email" required />
+                            <div class="absolute right-4 top-1/2 -translate-y-1/2 text-outline">
+                                <span class="material-symbols-outlined">mail</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant ml-1" for="register-password">
+                            Password
+                        </label>
+                        <div class="relative">
+                            <input class="w-full px-5 py-4 rounded-lg bg-surface-container-low border-none ghost-border focus:ring-2 focus:ring-secondary/20 focus:border-secondary text-on-surface font-body transition-all placeholder:text-outline" id="register-password" name="password" placeholder="••••••••" type="password" required />
+                            <div class="absolute right-4 top-1/2 -translate-y-1/2 text-outline">
+                                <span class="material-symbols-outlined">lock</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="register-btn" class="w-full py-5 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary font-headline font-bold text-lg hover:opacity-90 active:scale-[0.98] transition-all ambient-shadow flex items-center justify-center gap-2 relative overflow-hidden" type="submit">
+                        <span id="register-btn-text">Create Account</span>
+                        <span id="register-btn-icon" class="material-symbols-outlined text-xl">person_add</span>
+                        <span id="register-btn-spinner" class="hidden material-symbols-outlined text-xl animate-spin absolute right-1/2 translate-x-12">sync</span>
+                    </button>
+                </form>
+
+            </div>
+        </section>
+    </main>
+    <script src="login.js"></script>
+</body>
+</html>

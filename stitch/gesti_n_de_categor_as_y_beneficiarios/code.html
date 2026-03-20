@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Sentinel | Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#f7f9fb",
+              "on-tertiary-container": "#49ccc0",
+              "tertiary-container": "#00534d",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "on-primary": "#ffffff",
+              "tertiary": "#003a36",
+              "outline-variant": "#c2c6d1",
+              "on-secondary-fixed": "#00201d",
+              "on-secondary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#e0e3e5",
+              "primary": "#003461",
+              "surface-tint": "#27609d",
+              "primary-container": "#004b87",
+              "surface-container-low": "#f2f4f6",
+              "secondary-container": "#57fae9",
+              "on-secondary-container": "#007168",
+              "tertiary-fixed-dim": "#5adace",
+              "on-tertiary-fixed-variant": "#00504a",
+              "on-tertiary": "#ffffff",
+              "surface-bright": "#f7f9fb",
+              "outline": "#727781",
+              "surface-container-high": "#e6e8ea",
+              "on-tertiary-fixed": "#00201d",
+              "surface-variant": "#e0e3e5",
+              "on-primary-container": "#8abcff",
+              "primary-fixed-dim": "#a3c9ff",
+              "on-background": "#191c1e",
+              "surface-dim": "#d8dadc",
+              "on-secondary-fixed-variant": "#005049",
+              "on-surface": "#191c1e",
+              "primary-fixed": "#d3e4ff",
+              "on-surface-variant": "#424750",
+              "on-primary-fixed-variant": "#004882",
+              "on-primary-fixed": "#001c38",
+              "surface": "#f7f9fb",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#2addcd",
+              "secondary-fixed": "#57fae9",
+              "inverse-on-surface": "#eff1f3",
+              "tertiary-fixed": "#79f7ea",
+              "inverse-primary": "#a3c9ff",
+              "surface-container": "#eceef0",
+              "inverse-surface": "#2d3133",
+              "secondary": "#006a62"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            box-shadow: 0 8px 32px rgba(25, 28, 30, 0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            color: #191c1e;
+        }
+        h1, h2, h3, .font-headline {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#f7f9fb] dark:bg-slate-900">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#003461] dark:text-white font-headline">Financial Sentinel</span>
+<div class="hidden md:flex items-center gap-6 font-manrope text-sm font-medium">
+<a class="text-slate-500 hover:bg-[#f2f4f6] transition-colors px-3 py-2 rounded-lg" href="#">Dashboard</a>
+<a class="text-[#003461] border-b-2 border-[#006a62] px-3 py-2" href="#">Categories</a>
+<a class="text-slate-500 hover:bg-[#f2f4f6] transition-colors px-3 py-2 rounded-lg" href="#">Beneficiaries</a>
+<a class="text-slate-500 hover:bg-[#f2f4f6] transition-colors px-3 py-2 rounded-lg" href="#">Transactions</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="settings">settings</button>
+<button class="bg-primary text-on-primary px-5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                Add Transaction
+            </button>
+<img class="w-8 h-8 rounded-full border border-outline-variant/20" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwShjMeT3Z50XggcIhkwzYuk55g_6xDlkoSrby7j2UoCW68aQYXSHmk8l1zdL0jYD9tCN92bKcYNNFUU_GKse6eYveB42vWaYMO1gegubGrBqrpl3PZ448LqVqNc9QZLxRrG8QFbGN8zh1wArf00y9vtQ4FWeqsr1Jb-hV7Lp6w75JPnNkSxiA1ZyD8rsA0g4gRpaBeWZGj40fNVPfzSjLQz02ySYkvlt6jG_AumyPl2QfpAkGG-1EqibJvmnU6guVjpEDO-LLFh8m"/>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="fixed left-0 top-0 h-full hidden md:flex flex-col p-4 gap-2 w-64 bg-[#f2f4f6] dark:bg-slate-950 pt-20">
+<div class="mb-6 px-4">
+<h2 class="text-lg font-black text-[#003461] dark:text-white">Sentinel Finance</h2>
+<p class="text-xs text-on-surface-variant font-medium">Architectural Sanctuary</p>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-[#eceef0] rounded-xl transition-all font-manrope text-sm font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] text-[#006a62] rounded-xl shadow-sm translate-x-1 font-manrope text-sm font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+                Categories
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-[#eceef0] rounded-xl transition-all font-manrope text-sm font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Beneficiaries
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-[#eceef0] rounded-xl transition-all font-manrope text-sm font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+                Transactions
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-[#eceef0] rounded-xl transition-all font-manrope text-sm font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Reports
+            </a>
+</div>
+<div class="mt-auto space-y-1">
+<button class="w-full bg-primary-container text-on-primary-container rounded-xl py-3 font-semibold mb-4 hover:opacity-90 active:scale-95 transition-all">New Entry</button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-[#eceef0] rounded-xl transition-all font-manrope text-sm font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-[#eceef0] rounded-xl transition-all font-manrope text-sm font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Sign Out
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-64 pt-24 px-8 pb-12">
+<!-- Header Section -->
+<header class="mb-12">
+<span class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-2 block">Management Hub</span>
+<div class="flex justify-between items-end">
+<h1 class="text-4xl font-extrabold text-primary tracking-tight">System Directories</h1>
+<div class="flex gap-4">
+<button class="bg-surface-container-high text-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                        Create New Category
+                    </button>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                        Add New Beneficiary
+                    </button>
+</div>
+</div>
+</header>
+<!-- Bento Layout: Categories & Beneficiaries -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- Categories Section (Left Pillar) -->
+<section class="xl:col-span-5 space-y-6">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xl font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="label">label</span>
+                        Financial Categories
+                    </h3>
+<span class="text-sm font-medium text-on-surface-variant">12 Total</span>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Category Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-all cursor-pointer group shadow-[0_8px_32px_rgba(25,28,30,0.04)]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="home">home</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Housing</h4>
+<p class="text-xs text-on-surface-variant">Rent, Utilities, Maintenance</p>
+</div>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg text-on-surface-variant"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="p-2 hover:bg-white rounded-lg text-error"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+<!-- Category Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-all cursor-pointer group shadow-[0_8px_32px_rgba(25,28,30,0.04)]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-on-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="restaurant">restaurant</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Food &amp; Dining</h4>
+<p class="text-xs text-on-surface-variant">Groceries, Restaurants, Delivery</p>
+</div>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg text-on-surface-variant"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="p-2 hover:bg-white rounded-lg text-error"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+<!-- Category Card 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-all cursor-pointer group shadow-[0_8px_32px_rgba(25,28,30,0.04)]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="theater_comedy">theater_comedy</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Entertainment</h4>
+<p class="text-xs text-on-surface-variant">Movies, Subscriptions, Events</p>
+</div>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg text-on-surface-variant"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="p-2 hover:bg-white rounded-lg text-error"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+<!-- Category Card 4 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-all cursor-pointer group shadow-[0_8px_32px_rgba(25,28,30,0.04)] border-l-4 border-primary">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="directions_car">directions_car</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Transport</h4>
+<p class="text-xs text-on-surface-variant">Fuel, Public Transit, Insurance</p>
+</div>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg text-on-surface-variant"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="p-2 hover:bg-white rounded-lg text-error"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Beneficiaries Section (Right Expansion) -->
+<section class="xl:col-span-7 space-y-6">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xl font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="contact_page">contact_page</span>
+                        Managed Beneficiaries
+                    </h3>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-xl text-sm focus:ring-2 focus:ring-secondary/20" placeholder="Filter names..." type="text"/>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_8px_32px_rgba(25,28,30,0.04)]">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/10">
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Beneficiary</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Contact / ID</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Last Payout</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Beneficiary Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of Alexander Thorne" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBneurmjTqSbeuw8TUfUtHX7twJBuBsGRM5BlXGv9pqO_fNN7eoxEl-dYNcpCj-a1JmE1I8-f8gBch7cDjLVLeaLaYXHJIv1Rk3p_ujQHX9eRSEKBFzsfrkmifvsv1k8XcmcEuQPe3ooGVdLAlVu157elgcs5lzE75MbpiR_hUAwAZ3gq39Q_3eAHF46zc_3L0024w0DUuFVI1f350dRof4mhdYah3wc3yxKN9bQ4A5pUb-bGGLhKIpUSRiyg-lSv-kZaCRUWezV8wH"/>
+<div>
+<div class="font-bold text-primary">Alexander Thorne</div>
+<div class="text-xs text-on-surface-variant">Individual Contractor</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-medium">alex.thorne@vault.com</div>
+<div class="text-xs text-on-surface-variant">Routing: **** 9012</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-semibold">$1,250.00</div>
+<div class="text-xs text-on-surface-variant">Oct 14, 2023</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-1 opacity-20 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg"><span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+</div>
+</td>
+</tr>
+<!-- Beneficiary Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-bold">NS</div>
+<div>
+<div class="font-bold text-primary">North Star Utilities</div>
+<div class="text-xs text-on-surface-variant">Corporate Entity</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-medium">billing@northstar.co</div>
+<div class="text-xs text-on-surface-variant">Tax ID: 88-1200394</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-semibold">$482.15</div>
+<div class="text-xs text-on-surface-variant">Nov 02, 2023</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-1 opacity-20 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg"><span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+</div>
+</td>
+</tr>
+<!-- Beneficiary Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of Sarah Jenkins" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR4ltsHOEHcfcXVouRUH0r2ehpv8PF9wDuvioPVxOI1bL-wtuQqGajKsILzbyTpEZyNG7rxfPgNXNKyRNNgO-vvXhBF8iKDO_oyJ01XIkuVRIu-yDg33GSQkTv6hSHWJCpGhaZi6CdMVJMoBsg_ro45h6rqRVHDn7zGSLW5cRkdN_JLRT87msy6hVpAiMVpfA8zOJwzsLNvJ-BbFUjU4YCRVDSpV1zWYAkunCKYWNIfe24RWPbzArTlA6p4tBnqpDF_2lFC2MTvrSb"/>
+<div>
+<div class="font-bold text-primary">Sarah Jenkins</div>
+<div class="text-xs text-on-surface-variant">Marketing Consultant</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-medium">jenkins.s@agency.io</div>
+<div class="text-xs text-on-surface-variant">IBAN: GB92 1223 ...</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-semibold">$3,100.00</div>
+<div class="text-xs text-on-surface-variant">Nov 10, 2023</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-1 opacity-20 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg"><span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+</div>
+</td>
+</tr>
+<!-- Beneficiary Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">GT</div>
+<div>
+<div class="font-bold text-primary">Global Tech Labs</div>
+<div class="text-xs text-on-surface-variant">Software Licensing</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-medium">contact@globaltech.com</div>
+<div class="text-xs text-on-surface-variant">Client #992831</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-semibold">$120.99</div>
+<div class="text-xs text-on-surface-variant">Oct 28, 2023</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-1 opacity-20 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg"><span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 bg-surface-container-low/30 text-center">
+<button class="text-primary font-bold text-sm hover:underline">View All 48 Beneficiaries</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Featured Section: Activity Insights -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-2 bg-primary rounded-xl p-8 text-on-primary relative overflow-hidden shadow-xl">
+<div class="relative z-10">
+<h3 class="text-2xl font-bold mb-2">Architectural Summary</h3>
+<p class="text-primary-container font-medium mb-6 max-w-md">Your category allocation has remained stable this quarter. Beneficiary velocity has increased by 12% following the onboarding of new technical contractors.</p>
+<div class="flex gap-8">
+<div>
+<div class="text-3xl font-black text-secondary-fixed">24</div>
+<div class="text-xs uppercase tracking-tighter opacity-70">Active Categories</div>
+</div>
+<div class="w-px bg-white/10 h-12"></div>
+<div>
+<div class="text-3xl font-black text-secondary-fixed">156</div>
+<div class="text-xs uppercase tracking-tighter opacity-70">Verified Beneficiaries</div>
+</div>
+</div>
+</div>
+<!-- Decorative element -->
+<div class="absolute -right-12 -bottom-12 w-64 h-64 bg-secondary/20 rounded-full blur-3xl"></div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-8 flex flex-col justify-center">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<div>
+<div class="font-bold text-primary">Sentinel Secure</div>
+<div class="text-xs text-on-surface-variant">Encryption Level 4</div>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">All financial identifiers and routing information are obfuscated by default. Access to full beneficiary data requires biometric authentication.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Nav (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-lowest flex justify-around py-3 border-t border-outline-variant/10 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="category" style="font-variation-settings: 'FILL' 1;">category</span>
+<span class="text-[10px] font-bold">Categories</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px] font-bold">Contacts</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+</nav>
+</body></html>
